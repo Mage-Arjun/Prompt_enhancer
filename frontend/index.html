@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PromptForge — Transform rough ideas into precision-engineered AI prompts in one click. Powered by DeepSeek via NVIDIA." />
+  <meta name="theme-color" content="#0c0c0e" />
+  <meta property="og:title" content="PromptForge – AI Prompt Engineering" />
+  <meta property="og:description" content="Turn any rough idea into a perfectly structured AI prompt." />
+  <meta property="og:type" content="website" />
+  <title>PromptForge – Precision AI Prompt Engineering</title>
+
+  <link rel="icon" href="/static/favicon1.ico" type="image/x-icon" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient orb canvas (persistent) -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <!-- Spark burst canvas (forge page only) -->
+  <canvas id="sparkCanvas" aria-hidden="true"></canvas>
+
+  <div class="page-wrapper">
+
+    <!-- ══════════════════════════════════════════
+         SCENE 1 — LANDING / INPUT
+    ══════════════════════════════════════════ -->
+    <div class="scene" id="sceneLanding">
+
+      <header class="site-header">
+        <div class="header-inner">
+          <a href="/" class="wordmark" aria-label="PromptForge home">
+            <span class="wordmark-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+                <path d="M4 18L11 4L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6.5 13H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            PromptForge
+          </a>
+          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Live</span>
+        </div>
+      </header>
+
+      <main class="landing-main">
+
+        <!-- Mascot idle -->
+        <div class="mascot-wrap" id="mascotIdle" aria-hidden="true">
+          <div class="mascot-float">
+            <svg class="mascot-svg" viewBox="0 0 120 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="60" y1="12" x2="60" y2="27" stroke="#d6a34a" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="60" cy="8" r="4.5" fill="#d6a34a" class="antenna-orb"/>
+              <rect x="26" y="27" width="68" height="52" rx="15" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.8"/>
+              <rect x="36" y="40" width="18" height="14" rx="5" fill="#0c0c0e"/>
+              <rect x="66" y="40" width="18" height="14" rx="5" fill="#0c0c0e"/>
+              <rect x="40" y="43" width="7" height="8" rx="2.5" fill="#d6a34a" class="pupil-l"/>
+              <rect x="70" y="43" width="7" height="8" rx="2.5" fill="#d6a34a" class="pupil-r"/>
+              <rect x="40" y="62" width="40" height="9" rx="4.5" fill="#0c0c0e"/>
+              <line x1="51" y1="62" x2="51" y2="71" stroke="#d6a34a" stroke-width="1.4" opacity="0.5"/>
+              <line x1="60" y1="62" x2="60" y2="71" stroke="#d6a34a" stroke-width="1.4" opacity="0.5"/>
+              <line x1="69" y1="62" x2="69" y2="71" stroke="#d6a34a" stroke-width="1.4" opacity="0.5"/>
+              <rect x="50" y="79" width="20" height="11" rx="4" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.2"/>
+              <rect x="20" y="90" width="80" height="46" rx="15" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.8"/>
+              <rect x="33" y="100" width="54" height="28" rx="8" fill="#0c0c0e" stroke="rgba(214,163,74,0.22)" stroke-width="1.2"/>
+              <circle cx="60" cy="114" r="7" fill="#d6a34a" class="chest-orb"/>
+              <circle cx="42" cy="114" r="3.5" fill="#3ecf8e" opacity="0.8"/>
+              <circle cx="78" cy="114" r="3.5" fill="#3ecf8e" opacity="0.8"/>
+              <rect x="2" y="92" width="16" height="38" rx="8" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.5"/>
+              <rect x="102" y="92" width="16" height="38" rx="8" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.5"/>
+              <circle cx="10" cy="134" r="6.5" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.5"/>
+              <circle cx="110" cy="134" r="6.5" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.5"/>
+              <rect x="36" y="136" width="18" height="10" rx="5" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.5"/>
+              <rect x="66" y="136" width="18" height="10" rx="5" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="mascot-bubble" id="mascotBubble">
+            <span id="mascotMsg">Ready to forge!</span>
+          </div>
+        </div>
+
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="hero-heading">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-chip">AI Prompt Engineering</span>
+            <span class="eyebrow-divider" aria-hidden="true">—</span>
+            <span class="eyebrow-model">DeepSeek v3.2 via NVIDIA</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-heading" aria-label="Forge the perfect prompt">
+            <span class="title-line title-line-1">
+              <span class="forge-chars" id="forgeWord1" aria-hidden="true"></span><span class="title-rest" id="titleRest1"></span>
+            </span>
+            <span class="title-line title-line-2">
+              <em><span class="forge-chars forge-chars--gold" id="forgeWord2" aria-hidden="true"></span></em><span class="title-rest title-rest--gold" id="titleRest2"></span>
+            </span>
+          </h1>
+
+          <p class="hero-sub" id="heroSub">
+            Paste any rough idea. Our AI restructures it into a clear, precise instruction
+            your model executes on the first attempt.
+          </p>
+        </section>
+
+        <!-- Input card -->
+        <div class="forge-card input-card" id="inputCard">
+          <div class="forge-card-header">
+            <span class="forge-step">01</span>
+            <span class="forge-card-title">Your raw idea</span>
+          </div>
+
+          <div class="textarea-wrap">
+            <textarea
+              id="userPrompt"
+              class="prompt-input"
+              placeholder="e.g. Write a Python script that reads CSV files and makes charts…"
+              aria-label="Enter your rough prompt or idea"
+              spellcheck="true"
+              maxlength="3000"
+            ></textarea>
+            <div class="textarea-glow" aria-hidden="true"></div>
+          </div>
+
+          <div class="input-footer">
+            <span class="char-count" id="charCount" aria-live="polite">
+              <span id="charNum">0</span>&nbsp;/ 3000
+            </span>
+            <span class="shortcut-hint" aria-label="Ctrl plus Enter to submit">
+              <kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd>
+            </span>
+          </div>
+
+          <div id="errorBanner" class="error-banner" role="alert" aria-live="assertive" aria-atomic="true">
+            <span class="error-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+            </span>
+            <span id="errorMessage">An error occurred.</span>
+            <button class="error-close" id="errorClose" aria-label="Dismiss error">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+
+          <button id="enhanceBtn" class="btn-forge" type="button" aria-label="Forge prompt">
+            <span class="btn-forge-bg" aria-hidden="true"></span>
+            <span class="btn-forge-content">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+              <span id="btnText">Forge Prompt</span>
+            </span>
+          </button>
+        </div>
+
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <span class="footer-brand">PromptForge</span>
+          <span class="footer-sep" aria-hidden="true">·</span>
+          <span>Powered by <a href="https://www.nvidia.com/en-us/ai/" target="_blank" rel="noopener noreferrer">NVIDIA</a> &amp; <a href="https://fastapi.tiangolo.com" target="_blank" rel="noopener noreferrer">FastAPI</a></span>
+        </div>
+      </footer>
+
+    </div><!-- /#sceneLanding -->
+
+
+    <!-- ══════════════════════════════════════════
+         SCENE 2 — FORGE / RESULT  (split layout)
+    ══════════════════════════════════════════ -->
+    <div class="scene scene--hidden" id="sceneForge">
+
+      <header class="site-header">
+        <div class="header-inner">
+          <a href="/" class="wordmark">
+            <span class="wordmark-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 22 22" fill="none">
+                <path d="M4 18L11 4L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M6.5 13H15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            PromptForge
+          </a>
+          <button class="btn-back" id="backBtn" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>
+            </svg>
+            Back
+          </button>
+        </div>
+      </header>
+
+      <!-- ── SPLIT LAYOUT ── -->
+      <main class="forge-split">
+
+        <!-- ════════════════════════════
+             LEFT PANEL — history + prompt
+        ════════════════════════════ -->
+        <aside class="split-left" aria-label="Prompt history">
+
+          <!-- History list -->
+          <div class="history-header">
+            <span class="history-label">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+              History
+            </span>
+            <button class="btn-clear-history" id="clearHistoryBtn" type="button" aria-label="Clear all history">Clear</button>
+          </div>
+
+          <ul class="history-list" id="historyList" aria-label="Previous prompts">
+            <li class="history-empty" id="historyEmpty">No history yet</li>
+          </ul>
+
+          <!-- Divider -->
+          <div class="split-divider" aria-hidden="true"></div>
+
+          <!-- Current prompt preview -->
+          <div class="current-prompt-wrap">
+            <div class="current-prompt-label">
+              <span class="forge-step" style="font-size:10px; padding: 1px 7px;">01</span>
+              Current prompt
+            </div>
+            <div class="current-prompt-box" id="currentPromptBox" aria-label="Your submitted prompt"></div>
+          </div>
+
+          <!-- Result output (shown after forge) -->
+          <div class="result-output-wrap hidden" id="resultOutputWrap">
+            <div class="current-prompt-label">
+              <span class="forge-step forge-step--green" style="font-size:10px; padding: 1px 7px;">02</span>
+              Forged prompt
+              <div class="output-actions" style="margin-left:auto;">
+                <span id="modelUsedBadge" class="model-badge">DeepSeek v3.2</span>
+                <span id="latencyBadge" class="latency-badge"></span>
+                <button id="copyBtn" class="btn-copy" type="button" aria-label="Copy enhanced prompt">
+                  <svg class="copy-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <svg class="check-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                  <span id="copyLabel">Copy</span>
+                </button>
+              </div>
+            </div>
+            <div class="output-body">
+              <pre id="outputText" class="output-text" tabindex="0" aria-label="Enhanced prompt result"></pre>
+            </div>
+            <button class="btn-forge-another" id="forgeAnotherBtn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.99"/>
+              </svg>
+              Forge another
+            </button>
+          </div>
+
+        </aside>
+
+        <!-- Vertical separator -->
+        <div class="split-sep" aria-hidden="true"></div>
+
+        <!-- ════════════════════════════
+             RIGHT PANEL — robot + animation
+        ════════════════════════════ -->
+        <section class="split-right" aria-label="Forge status">
+
+          <!-- FORGING STATE -->
+          <div class="forge-state" id="forgingState">
+
+            <div class="forge-mech-wrap" aria-label="Robot forging your prompt" role="img">
+              <div class="mech-glow-ring" aria-hidden="true"></div>
+              <svg class="mascot-svg mascot-svg--working" viewBox="0 0 120 148" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <line x1="60" y1="12" x2="60" y2="27" stroke="#d6a34a" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="60" cy="8" r="4.5" fill="#d6a34a" class="antenna-rapid"/>
+                <rect x="26" y="27" width="68" height="52" rx="15" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.8"/>
+                <rect x="36" y="40" width="18" height="14" rx="5" fill="#0c0c0e"/>
+                <rect x="66" y="40" width="18" height="14" rx="5" fill="#0c0c0e"/>
+                <rect x="40" y="46" width="7" height="5" rx="2.5" fill="#d6a34a"/>
+                <rect x="70" y="46" width="7" height="5" rx="2.5" fill="#d6a34a"/>
+                <line x1="44" y1="66" x2="76" y2="66" stroke="#d6a34a" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <rect x="50" y="79" width="20" height="11" rx="4" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.2"/>
+                <rect x="20" y="90" width="80" height="46" rx="15" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.8"/>
+                <rect x="33" y="100" width="54" height="28" rx="8" fill="#0c0c0e" stroke="rgba(214,163,74,0.22)" stroke-width="1.2"/>
+                <circle cx="60" cy="114" r="7" fill="#d6a34a" class="chest-pulse"/>
+                <circle cx="42" cy="114" r="3.5" fill="#3ecf8e" class="blink-a"/>
+                <circle cx="78" cy="114" r="3.5" fill="#3ecf8e" class="blink-b"/>
+                <rect x="2" y="80" width="16" height="46" rx="8" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.5" class="arm-work-l"/>
+                <rect x="102" y="80" width="16" height="46" rx="8" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.5" class="arm-work-r"/>
+                <circle cx="10" cy="130" r="6.5" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.5"/>
+                <circle cx="110" cy="130" r="6.5" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.5"/>
+                <rect x="36" y="136" width="18" height="10" rx="5" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.5"/>
+                <rect x="66" y="136" width="18" height="10" rx="5" fill="#1a1a24" stroke="#d6a34a" stroke-width="1.5"/>
+              </svg>
+              <div class="sparks" id="sparks" aria-hidden="true"></div>
+            </div>
+
+            <div class="forge-status-wrap">
+              <p class="forge-status-label" id="forgeStatusLabel">Analysing your prompt…</p>
+              <div class="forge-progress-track" role="progressbar" aria-label="Forging progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="forge-progress-fill" id="forgeProgressFill"></div>
+              </div>
+              <p class="forge-tip" id="forgeTip">Identifying task type and constraints</p>
+            </div>
+
+          </div><!-- /#forgingState -->
+
+          <!-- RESULT STATE (right panel) -->
+          <div class="result-state hidden" id="resultState">
+            <div class="result-mech-wrap" aria-hidden="true">
+              <svg class="mascot-svg mascot-svg--done" viewBox="0 0 120 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="60" y1="12" x2="60" y2="27" stroke="#3ecf8e" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="60" cy="8" r="4.5" fill="#3ecf8e" class="done-orb"/>
+                <rect x="26" y="27" width="68" height="52" rx="15" fill="#1a1a24" stroke="#3ecf8e" stroke-width="1.8"/>
+                <rect x="36" y="40" width="18" height="14" rx="5" fill="#0c0c0e"/>
+                <rect x="66" y="40" width="18" height="14" rx="5" fill="#0c0c0e"/>
+                <path d="M37 52 Q45 41 53 52" stroke="#3ecf8e" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                <path d="M67 52 Q75 41 83 52" stroke="#3ecf8e" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                <path d="M42 64 Q60 78 78 64" stroke="#3ecf8e" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                <rect x="50" y="79" width="20" height="11" rx="4" fill="#1a1a24" stroke="#3ecf8e" stroke-width="1.2"/>
+                <rect x="20" y="90" width="80" height="46" rx="15" fill="#1a1a24" stroke="#3ecf8e" stroke-width="1.8"/>
+                <rect x="33" y="100" width="54" height="28" rx="8" fill="#0c0c0e" stroke="rgba(62,207,142,0.22)" stroke-width="1.2"/>
+                <circle cx="60" cy="114" r="7" fill="#3ecf8e"/>
+                <circle cx="42" cy="114" r="3.5" fill="#d6a34a" opacity="0.8"/>
+                <circle cx="78" cy="114" r="3.5" fill="#d6a34a" opacity="0.8"/>
+                <rect x="2" y="92" width="16" height="38" rx="8" fill="#1a1a24" stroke="#3ecf8e" stroke-width="1.5"/>
+                <rect x="102" y="92" width="16" height="38" rx="8" fill="#1a1a24" stroke="#3ecf8e" stroke-width="1.5"/>
+                <circle cx="10" cy="134" r="6.5" fill="#1a1a24" stroke="#3ecf8e" stroke-width="1.5"/>
+                <circle cx="110" cy="134" r="6.5" fill="#1a1a24" stroke="#3ecf8e" stroke-width="1.5"/>
+                <rect x="36" y="136" width="18" height="10" rx="5" fill="#1a1a24" stroke="#3ecf8e" stroke-width="1.5"/>
+                <rect x="66" y="136" width="18" height="10" rx="5" fill="#1a1a24" stroke="#3ecf8e" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="result-heading-wrap">
+              <h2 class="result-title">Prompt forged!</h2>
+              <p class="result-sub">Your enhanced prompt is ready.</p>
+            </div>
+          </div><!-- /#resultState -->
+
+        </section>
+
+      </main>
+
+    </div><!-- /#sceneForge -->
+
+  </div><!-- /.page-wrapper -->
+  <script src="script.js"></script>
+</body>
+</html>
